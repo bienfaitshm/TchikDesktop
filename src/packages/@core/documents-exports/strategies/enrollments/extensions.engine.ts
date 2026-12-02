@@ -117,11 +117,10 @@ export class EnrollmentReportExportSheetExtension extends SheetExportExtension<E
           gender: student.gender,
           birthPlace: student.birthPlace,
           birthDate: utils.formatDate(student.birthDate ?? ""),
-          status: utils.conditionalFormat(
-            enrollment.isNewStudent,
-            "Nouveau",
-            "Ancien",
-          ),
+          status: utils.formatBoolean(enrollment.isNewStudent, {
+            falseLabel: "Nouveau",
+            trueLabel: "Ancien",
+          }),
           studentCode: enrollment.studentCode,
         };
       },
