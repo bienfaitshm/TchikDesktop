@@ -18,7 +18,7 @@
     "test:main": "vitest --project main",
     "start": "electron-vite preview",
     "buildNc": "yarn typecheck",
-    "rebuild:native": "npx @electron/rebuild -f -w better-sqlite3 -w usb -w @node-escpos/usb-adapter",
+   "rebuild:native": "electron-rebuild -f -w better-sqlite3 -w usb -w @node-escpos/usb-adapter",
     "postinstall": "electron-builder install-app-deps && yarn rebuild:native",
     "dev": "electron-vite dev --watch --no-clear-screen",
     "i:electron": "node node_modules/electron/install.js",
